@@ -1,28 +1,27 @@
-# CreativeLift AI
+<p><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Which ad made the sale? A balance scale with ad A on one side and ad B on the other. Ad B is heavier and has a Sold tag."></picture></p>
 
-**From prompt to profit: measure which AI creatives actually lift revenue.**
+# CreativeLift AI: find out which ad made the sale
 
-[![Built with Claude Fable 5 · ultracode](https://img.shields.io/badge/built_with-Claude_Fable_5_·_ultracode-blueviolet)](#credits)
-[![CI](https://github.com/Hiberius/creativelift-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/Hiberius/creativelift-ai/actions/workflows/ci.yml)
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
-[![Python 3.12+](https://img.shields.io/badge/Python-3.12+-3776AB?logo=python&logoColor=white)](apps/api/pyproject.toml)
-[![Next.js 15](https://img.shields.io/badge/Next.js-15-black?logo=next.js)](apps/web/package.json)
-[![Tests](https://img.shields.io/badge/tests-171_unit_·_8_E2E-brightgreen)](#verified-not-just-promised)
+You can make fifty versions of an ad in an hour. CreativeLift shows which one brings sales that would not have happened anyway, and tells you to promote it, retire it or keep testing. It runs on your own server.
 
-AI made content infinite. Measurement became the bottleneck. Your team can generate 50 ad variants in an hour — but platform ROAS can't tell you which one creates **incremental revenue**. CreativeLift AI is a self-hosted **marketing attribution and incrementality testing platform**: an open-source A/B testing and experimentation stack that tracks every AI-generated creative from **brief → prompt → approval → experiment → events → causal lift → decision**, with sequential testing (mSPRT), SRM checks, Thompson-sampling bandits, and a marketing mix modeling (MMM) service built in.
+**[Start it](#quickstart)** · [What it does](#what-it-does) · [Questions](#faq)
 
-*Built end-to-end by AI agents: Claude Fable 5 in ultracode multi-agent mode + the latest OpenAI Codex — see [Credits](#credits).*
+Next.js, FastAPI and Postgres, 171 tests and 8 browser journeys, Apache 2.0.
+
+<p><picture><source media="(max-width: 767px)" srcset=".github/steps-phone.webp"><img src=".github/steps.webp" width="100%" alt="Three steps: Load the versions of your ad. It splits your visitors and counts who buys. It tells you what to do with each one."></picture></p>
 
 ![Open-source marketing analytics dashboard showing impressions, conversion rate and incremental lift computed from real events](docs/screenshots/02-dashboard.png)
 
+The screenshots on this page show the demo data that comes with it.
+
 ## What it does
 
-- **Creative Treatments** — every variant becomes a versioned, measurable unit: prompt lineage, hook, CTA, offer, compliance status, spend, revenue, lift.
-- **Governance before spend** — approval queue with brand guardrails; experiments refuse to launch if approved claims lack evidence.
-- **Real experiments, real statistics** — deterministic assignment, lift with confidence intervals, p-values, SRM (broken-randomization) checks, CUPED variance reduction, **always-valid sequential testing (mSPRT)** so you can peek without inflating false positives, and a plain-language recommendation: promote, retire, or keep collecting.
-- **Event ingestion that survives restarts** — idempotent API/SDK ingestion into Postgres, with event-quality snapshots you can trend over time.
-- **AI generation with lineage** — plug any OpenAI-compatible endpoint; every generated variant records model, prompt, and token usage. A deterministic mock provider keeps the quickstart free.
-- **Connector sync that works today** — push raw payloads from any of the 7 adapters (`POST /v1/connectors/{id}/sync`) or pull straight from PostHog, with idempotent replay and per-sync quality snapshots.
+- **Creative Treatments**: every variant becomes a versioned, measurable unit: prompt lineage, hook, CTA, offer, compliance status, spend, revenue, lift.
+- **Governance before spend**: approval queue with brand guardrails; experiments refuse to launch if approved claims lack evidence.
+- **Real experiments, real statistics**: deterministic assignment, lift with confidence intervals, p-values, SRM (broken-randomization) checks, CUPED variance reduction, **always-valid sequential testing (mSPRT)** so you can peek without inflating false positives, and a plain-language recommendation: promote, retire, or keep collecting.
+- **Event ingestion that survives restarts**: idempotent API/SDK ingestion into Postgres, with event-quality snapshots you can trend over time.
+- **AI generation with lineage**: plug any OpenAI-compatible endpoint; every generated variant records model, prompt, and token usage. A deterministic mock provider keeps the quickstart free.
+- **Connector sync that works today**: push raw payloads from any of the 7 adapters (`POST /v1/connectors/{id}/sync`) or pull straight from PostHog, with idempotent replay and per-sync quality snapshots.
 
 ![A/B test results with relative lift, p-value, confidence interval, SRM check and a promote/retire recommendation](docs/screenshots/05-experiment-results.png)
 
@@ -35,7 +34,7 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Open http://localhost:3000 (dashboard) and http://localhost:8000/docs (API). Click **Run demo** on the dashboard to seed a fully measured experiment — 224 events, computed lift, a decision — then restart the stack and watch the data survive.
+Open http://localhost:3000 (dashboard) and http://localhost:8000/docs (API). Click **Run demo** on the dashboard to seed a fully measured experiment, 224 events, computed lift, a decision, then restart the stack and watch the data survive.
 
 No Docker? The zero-dependency lab runs entirely in memory:
 
@@ -73,16 +72,14 @@ Python and TypeScript SDKs live in [packages/](packages/), browser/server tracki
 
 ## Security by default
 
-- **Human login with revocable sessions** — email + password (stdlib scrypt hashing), httpOnly session cookies, logout that actually revokes server-side. **RBAC**: viewers can't approve creatives, only owners/admins manage API keys, service keys can't impersonate humans.
-- **Row-Level Security in Postgres** — every tenant table carries a FORCEd isolation policy tied to the authenticated organization; the runtime connects as a non-superuser role, so even an application bug can't read another tenant's rows. Proven by the migration smoke test.
-- API keys are stored **HMAC-SHA256 hashed** (peppered) and resolved against the database — the raw key is shown exactly once. **Scoped keys** (`events:write`, …) enforced per endpoint; revocation is immediate.
+- **Human login with revocable sessions**: email + password (stdlib scrypt hashing), httpOnly session cookies, logout that actually revokes server-side. **RBAC**: viewers can't approve creatives, only owners/admins manage API keys, service keys can't impersonate humans.
+- **Row-Level Security in Postgres**: every tenant table carries a FORCEd isolation policy tied to the authenticated organization; the runtime connects as a non-superuser role, so even an application bug can't read another tenant's rows. Proven by the migration smoke test.
+- API keys are stored **HMAC-SHA256 hashed** (peppered) and resolved against the database, the raw key is shown exactly once. **Scoped keys** (`events:write`, …) enforced per endpoint; revocation is immediate.
 - **Production guards**: the API refuses to boot in production with development credentials, and demo fallbacks are disabled outside development.
 - Security headers on every response, CSP on the demo console, strict CORS, request-size limits, **Redis-backed rate limiting** with in-memory fallback.
 - **Non-root containers**, daily **database backups** with 14-day retention, and CI runs `pip-audit`, `bandit`, and `npm audit` on every push.
 
-![Sign-in page: email and password login with revocable server-side sessions](docs/screenshots/07-login.png)
-
-## Verified, not just promised
+## What the tests check
 
 | Check | What actually runs |
 |---|---|
@@ -90,14 +87,14 @@ Python and TypeScript SDKs live in [packages/](packages/), browser/server tracki
 | `make test-sqlalchemy` | The SQLAlchemy backend exercised on SQLite: parity, tenancy, hashing |
 | `make migration-smoke` | Alembic upgrade → downgrade → re-upgrade, plus an RLS test proving tenant A cannot read tenant B |
 | `make e2e` | 8 Playwright journeys (incl. register → dashboard → logout) against the production build and a live RLS-enforced Postgres |
-| `docker compose restart api` | Ingested events, snapshots, and audit logs survive — persistence is real |
+| `docker compose restart api` | Ingested events, snapshots, and audit logs survive, persistence is real |
 
 Every screenshot in this README was captured by the E2E suite from the running product.
 
 ## Architecture
 
 ```text
-apps/web                   Next.js 15 dashboard (dark, fast, no template feel)
+apps/web                   Next.js 15 dashboard
 apps/api                   FastAPI · repository boundary with two backends:
                            in-memory (zero-dep quickstart) and SQLAlchemy/Postgres
 services/experiment-engine Lift, SRM, CUPED statistics
@@ -113,10 +110,10 @@ Deep dives: [How it works](docs/how-it-works.md) · [Measurement methodology](do
 ## FAQ
 
 **How is this different from platform ROAS or last-click attribution?**
-Platform-reported ROAS credits whatever the platform touched. CreativeLift AI runs real randomized experiments and reports **causal incremental lift** — with confidence intervals, SRM validity checks, and always-valid sequential testing so you can stop early without inflating false positives.
+Platform-reported ROAS credits whatever the platform touched. CreativeLift AI runs real randomized experiments and reports **causal incremental lift**, with confidence intervals, SRM validity checks, and always-valid sequential testing so you can stop early without inflating false positives.
 
 **Can I self-host it?**
-Yes — that's the point. `docker compose up` gives you Postgres persistence, migrations, human login, and Row-Level Security multi-tenancy on your own infrastructure. No data leaves your servers.
+Yes, that's the point. `docker compose up` gives you Postgres persistence, migrations, human login, and Row-Level Security multi-tenancy on your own infrastructure. No data leaves your servers.
 
 **Does it work with Meta Ads, Google Ads, PostHog, or my CRM?**
 Seven connector adapters ship today (Google Ads, Meta Ads, HubSpot, PostHog, Snowplow, RudderStack, generic webhook). Push raw payloads to `POST /v1/connectors/{id}/sync` from any of them, or pull directly from PostHog. Scheduled sync is on the roadmap.
@@ -129,17 +126,17 @@ No. A deterministic mock provider powers the quickstart for free; plug any OpenA
 
 ## Roadmap
 
-- **v0.2** — scheduled connector sync and more live pulls (GA, ad platforms), ClickHouse event store, connector UI
-- **v0.3** — contextual bandits, MMM calibration, warehouse-native exports
+- **v0.2**: scheduled connector sync and more live pulls (GA, ad platforms), ClickHouse event store, connector UI
+- **v0.3**: contextual bandits, MMM calibration, warehouse-native exports
 
-The [implementation status](docs/implementation-status.md) page says plainly what is working, what is demo, and what is scaffold — we'd rather under-promise.
+The [implementation status](docs/implementation-status.md) page says plainly what is working, what is demo, and what is scaffold, so you know before you start.
 
 ## The skill behind it
 
 The statistics this platform runs on are packaged as an Agent Skill you can use without
 deploying anything:
 
-**[incrementality-testing](https://github.com/Hiberius/incrementality-testing)** — sample
+**[incrementality-testing](https://github.com/Hiberius/incrementality-testing)**: sample
 ratio mismatch, an always-valid sequential test that survives daily peeking, CUPED
 variance reduction, and the geo and holdout designs for channels where you cannot
 randomise users. Standard library only, no SciPy.
@@ -152,18 +149,16 @@ It is one of [ten](https://github.com/Hiberius/hiberius-skills) built the same w
 
 ## Contributing
 
-Issues and PRs welcome — see [CONTRIBUTING.md](CONTRIBUTING.md). Good first areas: a new live connector pull, connector scheduling, contextual bandits, dashboard polish.
+Issues and PRs welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Good first areas: a new live connector pull, connector scheduling, contextual bandits, dashboard polish.
 
-## Work with me
+## Who makes this
 
-CreativeLift AI is what happens when a performance marketer gets tired of guessing which creative actually makes money — and builds the measurement stack he always wanted.
+[Generation L](https://generationl.agency/?utm_source=github&utm_campaign=creativelift-ai) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. We make the ads as well as the software that measures them.
 
-I design and ship **custom AI automations for businesses**: measurement pipelines like this one, AI-powered creative and campaign workflows, lead-gen and CRM automation, and internal tools that turn hours of manual work into minutes. This entire repository — statistics engine, security hardening, E2E suite — was built by orchestrating AI agents, and I bring that same leverage to client work.
-
-**Open to collaborations and consulting.** If your company wants automation built around its own stack, reach out via [GitHub @Hiberius](https://github.com/Hiberius) or [open a discussion](https://github.com/Hiberius/creativelift-ai/discussions) — tell me what you're trying to automate and I'll tell you honestly whether it's worth building.
+**[Get a proposal](https://generationl.agency/get-a-proposal?utm_source=github&utm_campaign=creativelift-ai)** or write to [christian@generationl.agency](mailto:christian@generationl.agency). Christian answers.
 
 ## Credits
 
-Built end-to-end with **Claude Fable 5** running in **ultracode** multi-agent mode — parallel agent swarms handled the statistics engine, connector layer, security hardening, and frontend — together with the latest **OpenAI Codex**. Every screenshot in this README was captured by the E2E suite the agents wrote for themselves. Humans set the direction; agents wrote the code; the test suite kept everyone honest.
+Built with Claude Fable 5 and OpenAI Codex. The browser tests take the screenshots.
 
 Licensed under [Apache 2.0](LICENSE).
