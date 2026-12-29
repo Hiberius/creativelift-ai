@@ -151,6 +151,11 @@ It is one of [ten](https://github.com/Hiberius/hiberius-skills) built the same w
 
 Issues and PRs welcome, see [CONTRIBUTING.md](CONTRIBUTING.md). Good first areas: a new live connector pull, connector scheduling, contextual bandits, dashboard polish.
 
+## Works well with
+
+- [Post generator](https://github.com/Hiberius/instagram-facebook-post-generator) learns your style from your website and keeps making Instagram and Facebook posts
+- [Competitor ads](https://github.com/Hiberius/competitor-ad-intelligence) ranks the rival ads you saved: how long they run, in how many versions and countries
+
 ## Who makes this
 
 [Generation L](https://generationl.agency/?utm_source=github&utm_campaign=creativelift-ai) is a lead generation agency in València, run by Christian Calabrò, in design and marketing since 2009. We draw the ads, build the pages and write the code. We make the ads as well as the software that measures them.
