@@ -1,4 +1,4 @@
-<p><picture><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Which ad made the sale? A balance scale with ad A on one side and ad B on the other. Ad B is heavier and has a Sold tag."></picture></p>
+<p><picture><source media="(prefers-reduced-motion: reduce) and (max-width: 767px)" srcset=".github/cover-still-phone.webp"><source media="(prefers-reduced-motion: reduce)" srcset=".github/cover-still.webp"><source media="(max-width: 767px)" srcset=".github/cover-phone.webp"><img src=".github/cover.webp" width="100%" alt="Which ad made the sale? A balance scale with ad A on one side and ad B on the other. Ad B is heavier and has a Sold tag."></picture></p>
 
 # CreativeLift AI: find out which ad made the sale
 
